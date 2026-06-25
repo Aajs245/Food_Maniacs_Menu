@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Food Maniacs Co. — We Are Crazy For Our Food</title>
+<meta name="description" content="Premium fast food brand in Ahmedabad. Crispy chicken burgers, fried chicken, momos, wraps, and more. Locations in Makarba, Khanpur & Paldi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===================== RESET & BASE ===================== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --charcoal: #1F1F23;
+    --charcoal-light: #2a2a2e;
+    --charcoal-dark: #141416;
+    --crimson: #8F1D1D;
+    --tangerine: #D46A1F;
+    --mustard: #F1B51C;
+    --ash: #B8B8BC;
+    --white: #ffffff;
+    --white-soft: rgba(255,255,255,0.88);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--charcoal);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.04em; line-height: 1; }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+  button { cursor: pointer; border: none; outline: none; }
+
+  /* ===================== NAV ===================== */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 20px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+  }
+  #navbar.scrolled {
+    background: rgba(20,20,22,0.96);
+    padding: 14px 48px;
+    box-shadow: 0 2px 32px rgba(0,0,0,0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    color: var(--mustard);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-logo .dot { color: var(--crimson); }
+  .nav-links {
+    display: flex; align-items: center; gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ash);
+    transition: color 0.25s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--mustard);
+    transform: scaleX(0); transform-origin: center;
+    transition: transform 0.25s;
+  }
+  .nav-links a:hover { color: var(--mustard); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: var(--mustard); color: var(--charcoal-dark);
+    font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 10px 22px; border-radius: 50px;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .nav-cta:hover { background: #e0a819; transform: translateY(-1px); }
+
+  /* Hamburger */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  .mobile-menu {
+    display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(20,20,22,0.98); z-index: 999;
+    flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 0.08em;
+    color: var(--white); transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--mustard); }
+
+  /* ===================== HERO ===================== */
+  #hero {
+    position: relative; height: 100vh; min-height: 680px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1800&q=80') center/cover no-repeat;
+    transform: scale(1.06);
+    transition: transform 8s ease;
+  }
+  #hero:hover .hero-bg { transform: scale(1.0); }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg,
+      rgba(20,20,22,0.88) 0%,
+      rgba(143,29,29,0.35) 50%,
+      rgba(20,20,22,0.94) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; max-width: 860px; padding: 0 24px;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--mustard);
+    border: 1px solid rgba(241,181,28,0.35); border-radius: 50px;
+    padding: 6px 18px; margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+  .hero-title {
+    font-size: clamp(56px, 10vw, 120px);
+    color: var(--white); margin-bottom: 12px;
+    opacity: 0; animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+  .hero-title .accent { color: var(--mustard); }
+  .hero-subtitle {
+    font-size: clamp(14px, 2vw, 18px); font-weight: 300; color: var(--ash);
+    letter-spacing: 0.06em; margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+  .hero-subtitle strong { color: var(--tangerine); font-weight: 600; }
+  .hero-actions {
+    display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s ease 0.9s forwards;
+  }
+  .btn-primary {
+    background: var(--mustard); color: var(--charcoal-dark);
+    font-size: 13px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 14px 32px; border-radius: 50px;
+    transition: all 0.25s; display: inline-block;
+  }
+  .btn-primary:hover { background: #e0a819; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(241,181,28,0.38); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    font-size: 13px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 14px 32px; border-radius: 50px;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    transition: all 0.25s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--white); transform: translateY(-2px); }
+  .hero-scroll {
+    position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+    z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    opacity: 0; animation: fadeIn 1s ease 1.6s forwards;
+  }
+  .hero-scroll span { font-size: 10px; letter-spacing: 0.18em; color: var(--ash); text-transform: uppercase; }
+  .scroll-line {
+    width: 1px; height: 48px; background: linear-gradient(to bottom, var(--mustard), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* ===================== SECTION SHARED ===================== */
+  section { padding: 96px 0; }
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  .section-label {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--tangerine);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(42px, 6vw, 72px); color: var(--white); margin-bottom: 16px;
+  }
+  .section-desc {
+    font-size: 15px; color: var(--ash); max-width: 540px; line-height: 1.7;
+  }
+  .section-header { margin-bottom: 56px; }
+  .divider {
+    width: 56px; height: 3px;
+    background: linear-gradient(90deg, var(--mustard), var(--tangerine));
+    border-radius: 2px; margin: 20px 0;
+  }
+
+  /* ===================== FEATURE STRIP ===================== */
+  #features {
+    background: var(--charcoal-dark); padding: 40px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  }
+  .feature-item {
+    text-align: center; padding: 28px 24px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .feature-item:last-child { border-right: none; }
+  .feature-icon { font-size: 28px; margin-bottom: 10px; }
+  .feature-title { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--mustard); margin-bottom: 4px; letter-spacing: 0.08em; }
+  .feature-text { font-size: 12px; color: var(--ash); line-height: 1.5; }
+
+  /* ===================== COMBOS ===================== */
+  #combos { background: var(--charcoal-dark); }
+  .combos-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .combo-card {
+    position: relative; border-radius: 20px; overflow: hidden;
+    background: var(--charcoal-light);
+    border: 1px solid rgba(255,255,255,0.07);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: default;
+  }
+  .combo-card:hover { transform: translateY(-8px); box-shadow: 0 24px 56px rgba(0,0,0,0.5); }
+  .combo-img {
+    height: 240px; overflow: hidden;
+  }
+  .combo-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .combo-card:hover .combo-img img { transform: scale(1.06); }
+  .combo-badge {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--crimson); color: var(--white);
+    font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 50px;
+  }
+  .combo-body { padding: 24px; }
+  .combo-name { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 0.05em; color: var(--white); margin-bottom: 8px; }
+  .combo-desc { font-size: 13px; color: var(--ash); margin-bottom: 16px; line-height: 1.6; }
+  .combo-price { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: var(--mustard); letter-spacing: 0.02em; }
+  .combo-price span { font-size: 18px; color: var(--ash); font-family: 'Poppins', sans-serif; font-weight: 300; margin-left: 4px; }
+
+  /* ===================== MENU FILTER ===================== */
+  #menu { background: var(--charcoal); }
+  .filter-tabs {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 48px;
+  }
+  .filter-tab {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 10px 22px; border-radius: 50px; cursor: pointer;
+    background: transparent; color: var(--ash);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    transition: all 0.25s;
+  }
+  .filter-tab:hover { border-color: var(--mustard); color: var(--mustard); }
+  .filter-tab.active { background: var(--mustard); color: var(--charcoal-dark); border-color: var(--mustard); }
+
+  .menu-section { margin-bottom: 72px; }
+  .menu-section:last-child { margin-bottom: 0; }
+  .menu-cat-header {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 32px;
+  }
+  .menu-cat-title {
+    font-size: clamp(32px, 5vw, 52px); color: var(--white);
+  }
+  .menu-cat-line {
+    flex: 1; height: 1px; background: rgba(255,255,255,0.1);
+  }
+  .menu-cat-badge {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--tangerine); padding: 4px 14px;
+    border: 1px solid rgba(212,106,31,0.35); border-radius: 50px;
+  }
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;
+  }
+  .menu-card {
+    background: var(--charcoal-light);
+    border: 1px solid rgba(255,255,255,0.07); border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+  }
+  .menu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 44px rgba(0,0,0,0.44);
+    border-color: rgba(241,181,28,0.18);
+  }
+  .menu-card-img {
+    height: 180px; overflow: hidden; position: relative;
+    background: var(--charcoal-dark);
+  }
+  .menu-card-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .menu-card:hover .menu-card-img img { transform: scale(1.08); }
+  .veg-tag, .nonveg-tag {
+    position: absolute; top: 10px; right: 10px;
+    width: 18px; height: 18px; border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8px;
+  }
+  .veg-tag { background: rgba(30,180,80,0.15); border: 1.5px solid #1eb450; }
+  .veg-tag::after { content: '●'; color: #1eb450; font-size: 7px; }
+  .nonveg-tag { background: rgba(143,29,29,0.15); border: 1.5px solid var(--crimson); }
+  .nonveg-tag::after { content: '▲'; color: var(--crimson); font-size: 6px; }
+  .menu-card-body { padding: 18px 20px 20px; }
+  .menu-card-name { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.04em; color: var(--white); margin-bottom: 6px; }
+  .menu-card-desc { font-size: 12px; color: var(--ash); line-height: 1.55; margin-bottom: 14px; }
+  .menu-card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .menu-card-price { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--mustard); letter-spacing: 0.02em; }
+  .menu-card-price .suffix { font-family: 'Poppins',sans-serif; font-size: 12px; color: var(--ash); font-weight: 400; margin-left: 2px; }
+  .order-btn {
+    background: rgba(241,181,28,0.12); border: 1px solid rgba(241,181,28,0.3);
+    color: var(--mustard); font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 7px 14px; border-radius: 50px;
+    transition: all 0.22s;
+  }
+  .order-btn:hover { background: var(--mustard); color: var(--charcoal-dark); }
+
+  /* table-style menu rows */
+  .menu-rows { display: flex; flex-direction: column; gap: 2px; }
+  .menu-row {
+    display: flex; align-items: center; padding: 16px 20px;
+    background: var(--charcoal-light); border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .menu-row:hover { background: #2e2e33; border-color: rgba(241,181,28,0.12); }
+  .menu-row-content { flex: 1; }
+  .menu-row-name { font-family: 'Bebas Neue', sans-serif; font-size: 19px; letter-spacing: 0.04em; color: var(--white); }
+  .menu-row-desc { font-size: 12px; color: var(--ash); margin-top: 2px; line-height: 1.4; }
+  .menu-row-price { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--mustard); margin-left: 20px; white-space: nowrap; }
+  .menu-row-sizes { margin-left: 20px; text-align: right; }
+  .size-label { font-size: 11px; color: var(--ash); font-weight: 500; }
+  .size-price { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--mustard); display: block; }
+
+  /* sub-section within menu */
+  .menu-subsection { margin-bottom: 40px; }
+  .menu-subsection-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--tangerine);
+    letter-spacing: 0.06em; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .menu-subsection-title::after {
+    content: ''; flex: 1; height: 1px; background: rgba(212,106,31,0.2);
+  }
+
+  /* ===================== ADDON SECTION ===================== */
+  .addon-grid { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+  .addon-card {
+    background: var(--charcoal-light); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+    transition: border-color 0.22s;
+  }
+  .addon-card:hover { border-color: rgba(241,181,28,0.22); }
+  .addon-card-name { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--white); }
+  .addon-card-desc { font-size: 12px; color: var(--ash); margin-top: 2px; }
+  .addon-card-price { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--mustard); margin-left: auto; white-space: nowrap; }
+
+  /* ===================== DRINKS GRID ===================== */
+  .drinks-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;
+  }
+  .drink-card {
+    background: linear-gradient(135deg, var(--charcoal-light) 0%, #252528 100%);
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 14px;
+    padding: 20px 22px; transition: transform 0.28s, box-shadow 0.28s, border-color 0.28s;
+  }
+  .drink-card:hover {
+    transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+    border-color: rgba(241,181,28,0.2);
+  }
+  .drink-cat { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--tangerine); margin-bottom: 10px; }
+  .drink-name { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--white); letter-spacing: 0.04em; margin-bottom: 4px; }
+  .drink-price { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--mustard); }
+
+  /* ===================== ABOUT ===================== */
+  #about { background: var(--charcoal-dark); overflow: hidden; }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-img-wrap {
+    position: relative; border-radius: 20px; overflow: hidden;
+  }
+  .about-img-wrap img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 20px; }
+  .about-img-accent {
+    position: absolute; bottom: -1px; left: -1px; right: -1px;
+    height: 40%; background: linear-gradient(to top, rgba(20,20,22,0.9), transparent);
+  }
+  .about-img-badge {
+    position: absolute; bottom: 28px; left: 28px; right: 28px;
+    background: rgba(20,20,22,0.82); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 20px 22px;
+  }
+  .about-img-badge-title { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--mustard); letter-spacing: 0.06em; margin-bottom: 4px; }
+  .about-img-badge p { font-size: 13px; color: var(--ash); line-height: 1.5; }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 36px 0;
+  }
+  .stat-box {
+    background: var(--charcoal-light); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px; padding: 20px;
+    transition: border-color 0.25s;
+  }
+  .stat-box:hover { border-color: rgba(241,181,28,0.2); }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 42px; color: var(--mustard); line-height: 1; }
+  .stat-label { font-size: 12px; color: var(--ash); font-weight: 500; letter-spacing: 0.06em; margin-top: 4px; }
+  .founders-row {
+    display: flex; align-items: center; gap: 12px; margin-top: 28px;
+    padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .founder-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--crimson), var(--tangerine));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 16px; color: var(--white);
+  }
+  .founder-name { font-size: 14px; font-weight: 600; color: var(--white); }
+  .founder-label { font-size: 11px; color: var(--ash); }
+
+  /* ===================== FRANCHISE ===================== */
+  #franchise {
+    background: linear-gradient(135deg, var(--charcoal-dark) 0%, #1a1015 100%);
+    position: relative; overflow: hidden;
+  }
+  #franchise::before {
+    content: ''; position: absolute; top: -120px; right: -120px;
+    width: 480px; height: 480px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(143,29,29,0.15) 0%, transparent 70%);
+  }
+  .franchise-inner {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .franchise-points { list-style: none; margin: 28px 0; display: flex; flex-direction: column; gap: 12px; }
+  .franchise-points li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 14px; color: var(--ash); line-height: 1.5;
+  }
+  .franchise-points li::before {
+    content: ''; display: block; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--mustard); margin-top: 7px; flex-shrink: 0;
+  }
+  .franchise-models {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .model-card {
+    background: var(--charcoal-light); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 24px 20px; text-align: center;
+    transition: all 0.28s;
+  }
+  .model-card:hover {
+    border-color: var(--mustard); transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(241,181,28,0.1);
+  }
+  .model-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: rgba(241,181,28,0.18); line-height: 1; }
+  .model-name { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--white); letter-spacing: 0.06em; margin-top: 4px; }
+  .model-desc { font-size: 12px; color: var(--ash); margin-top: 8px; line-height: 1.5; }
+
+  /* ===================== GALLERY ===================== */
+  #gallery { background: var(--charcoal); }
+  .gallery-masonry {
+    columns: 4; column-gap: 12px;
+  }
+  .gallery-item {
+    break-inside: avoid; margin-bottom: 12px;
+    border-radius: 12px; overflow: hidden;
+    cursor: pointer; position: relative;
+  }
+  .gallery-item img { width: 100%; display: block; transition: transform 0.45s ease; }
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-item-overlay {
+    position: absolute; inset: 0;
+    background: rgba(20,20,22,0.0);
+    transition: background 0.35s;
+  }
+  .gallery-item:hover .gallery-item-overlay { background: rgba(20,20,22,0.3); }
+
+  /* ===================== CONTACT ===================== */
+  #contact { background: var(--charcoal-dark); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 56px;
+  }
+  .locations-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 36px;
+  }
+  .location-card {
+    background: var(--charcoal-light); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px; padding: 22px 18px;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .location-card:hover { border-color: rgba(241,181,28,0.2); transform: translateY(-3px); }
+  .location-name { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--mustard); letter-spacing: 0.06em; margin-bottom: 6px; }
+  .location-detail { font-size: 12px; color: var(--ash); line-height: 1.6; }
+  .location-detail strong { color: var(--white); display: block; }
+  .contact-info-card {
+    background: var(--charcoal-light); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px; padding: 28px; height: 100%;
+  }
+  .contact-row { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-icon { font-size: 18px; margin-top: 2px; flex-shrink: 0; }
+  .contact-key { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tangerine); margin-bottom: 3px; }
+  .contact-val { font-size: 14px; color: var(--white); }
+  .contact-val a { color: var(--white); transition: color 0.2s; }
+  .contact-val a:hover { color: var(--mustard); }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    background: var(--charcoal-dark);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 48px 0 28px;
+  }
+  .footer-inner {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 56px;
+    margin-bottom: 40px;
+  }
+  .footer-brand-name { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--mustard); letter-spacing: 0.08em; margin-bottom: 12px; }
+  .footer-tagline { font-size: 13px; color: var(--ash); line-height: 1.6; max-width: 300px; }
+  .footer-col-title { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 0.1em; color: var(--white); margin-bottom: 16px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { font-size: 13px; color: var(--ash); transition: color 0.2s; }
+  .footer-links a:hover { color: var(--mustard); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.07);
+    font-size: 12px; color: var(--ash); flex-wrap: wrap; gap: 12px;
+  }
+  .social-links { display: flex; gap: 14px; }
+  .social-link {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; transition: all 0.22s;
+  }
+  .social-link:hover { background: var(--mustard); border-color: var(--mustard); color: var(--charcoal-dark); }
+
+  /* ===================== STICKY ORDER BTN (Mobile) ===================== */
+  .sticky-order {
+    display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 800;
+    padding: 12px 20px;
+    background: rgba(20,20,22,0.95); backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .sticky-order a {
+    display: block; text-align: center; background: var(--mustard); color: var(--charcoal-dark);
+    font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 14px; border-radius: 50px;
+  }
+
+  /* ===================== ANIMATIONS ===================== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%,100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0; transform: translateX(-32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0; transform: translateX(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 1024px) {
+    .combos-grid { grid-template-columns: 1fr 1fr; }
+    .about-grid, .franchise-inner, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .gallery-masonry { columns: 3; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .feature-item:nth-child(2) { border-right: none; }
+    .feature-item:nth-child(3) { border-right: 1px solid rgba(255,255,255,0.08); border-top: 1px solid rgba(255,255,255,0.08); }
+    .feature-item:nth-child(4) { border-right: none; border-top: 1px solid rgba(255,255,255,0.08); }
+  }
+  @media (max-width: 768px) {
+    #navbar { padding: 16px 20px; }
+    #navbar.scrolled { padding: 12px 20px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 64px 0; }
+    .container { padding: 0 20px; }
+    .combos-grid, .franchise-models { grid-template-columns: 1fr; }
+    .gallery-masonry { columns: 2; }
+    .locations-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .sticky-order { display: block; }
+    body { padding-bottom: 76px; }
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+    .about-img-wrap { display: none; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .feature-item:nth-child(3) { border-right: 1px solid rgba(255,255,255,0.08); }
+  }
+  @media (max-width: 480px) {
+    .hero-actions { flex-direction: column; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .gallery-masonry { columns: 2; }
+    .drinks-grid { grid-template-columns: 1fr 1fr; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    THE FOOD MANIACS<span class="dot">.</span>CO
+  </a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#combos">Combos</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="tel:+917567759924">Order Now</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#menu" onclick="toggleMenu()">Menu</a>
+  <a href="#combos" onclick="toggleMenu()">Combos</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="tel:+917567759924" onclick="toggleMenu()" style="color:var(--mustard)">Call to Order</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Ahmedabad's Craziest Fast Food</div>
+    <h1 class="hero-title">WE ARE<br><span class="accent">CRAZY</span><br>FOR OUR FOOD</h1>
+    <p class="hero-subtitle">
+      <strong>Fresh.</strong> &nbsp;<strong>Crispy.</strong> &nbsp;<strong>Loaded.</strong> &nbsp;Made to Order.
+    </p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">View Menu</a>
+      <a href="tel:+917567759924" class="btn-outline">Order Now</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- FEATURE STRIP -->
+<section id="features">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-item reveal">
+        <div class="feature-icon">🔥</div>
+        <div class="feature-title">Fresh to Order</div>
+        <div class="feature-text">Every order hot and fresh, never pre-made</div>
+      </div>
+      <div class="feature-item reveal" style="transition-delay:0.1s">
+        <div class="feature-icon">🫙</div>
+        <div class="feature-title">Twin Sauce Combo</div>
+        <div class="feature-text">Signature dual-sauce on every dish</div>
+      </div>
+      <div class="feature-item reveal" style="transition-delay:0.2s">
+        <div class="feature-icon">📍</div>
+        <div class="feature-title">3 Outlets</div>
+        <div class="feature-text">Makarba · Khanpur · Paldi</div>
+      </div>
+      <div class="feature-item reveal" style="transition-delay:0.3s">
+        <div class="feature-icon">🕑</div>
+        <div class="feature-title">Open Late</div>
+        <div class="feature-text">Till 2 AM at Makarba & Paldi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMBOS -->
+<section id="combos">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Best Value</span>
+      <h2 class="section-title">Signature<br>Combo Meals</h2>
+      <div class="divider"></div>
+      <p class="section-desc">Great food, even greater value. Build your perfect meal with our combos.</p>
+    </div>
+    <div class="combos-grid">
+      <div class="combo-card reveal" style="transition-delay:0.05s">
+        <div class="combo-badge">Combo</div>
+        <div class="combo-img">
+          <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=640&q=80" alt="Burger Chicken Meal" loading="lazy">
+        </div>
+        <div class="combo-body">
+          <div class="combo-name">Burger Chicken Meal</div>
+          <div class="combo-desc">1 TFMC Crispy Chicken Burger + 2 pcs Chicken Fingers or Chicken Wings + 1 Small Fries + 1 Cola</div>
+          <div class="combo-price">₹349</div>
+        </div>
+      </div>
+      <div class="combo-card reveal" style="transition-delay:0.12s">
+        <div class="combo-badge">Popular</div>
+        <div class="combo-img">
+          <img src="https://images.unsplash.com/photo-1585238342024-78d387f4a707?w=640&q=80" alt="Burger Pops Meal" loading="lazy">
+        </div>
+        <div class="combo-body">
+          <div class="combo-name">Burger Pops Meal</div>
+          <div class="combo-desc">1 TFMC Crispy Chicken Burger + 15 pcs Crispy Chicken Pops + 1 Small Fries + 1 Cola</div>
+          <div class="combo-price">₹449</div>
+        </div>
+      </div>
+      <div class="combo-card reveal" style="transition-delay:0.2s">
+        <div class="combo-badge">Party</div>
+        <div class="combo-img">
+          <img src="https://images.unsplash.com/photo-1562802378-063ec186a863?w=640&q=80" alt="Chicken Mania" loading="lazy">
+        </div>
+        <div class="combo-body">
+          <div class="combo-name">Chicken Mania</div>
+          <div class="combo-desc">6 pcs Crispy Chicken Fingers + 6 pcs Crispy Spiced Wings + 15 pcs Crispy Chicken Pops + 1 Small Fries + 3 Dips + 2 Cola</div>
+          <div class="combo-price">₹799</div>
+        </div>
+      </div>
+    </div>
+    <!-- Meal Add-ons note -->
+    <div class="addon-grid reveal" style="margin-top:28px">
+      <div class="addon-card">
+        <div>
+          <div class="addon-card-name">Meal Upgrade</div>
+          <div class="addon-card-desc">Add Small Fries + Cola to any burger</div>
+        </div>
+        <div class="addon-card-price">+₹99</div>
+      </div>
+      <div class="addon-card">
+        <div>
+          <div class="addon-card-name">Cheese Slice / Sauce Dip / Peri Peri</div>
+          <div class="addon-card-desc">Add-on to any item</div>
+        </div>
+        <div class="addon-card-price">+₹20</div>
+      </div>
+      <div class="addon-card">
+        <div>
+          <div class="addon-card-name">Cheese Blast</div>
+          <div class="addon-card-desc">Add a Cheese Patty to any burger</div>
+        </div>
+        <div class="addon-card-price">+₹99</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FULL MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Our Full Menu</span>
+      <h2 class="section-title">Everything<br>We Serve</h2>
+      <div class="divider"></div>
+      <p class="section-desc">From juicy burgers to crispy chicken, saucy wraps to loaded fries — something for everyone.</p>
+    </div>
+
+    <!-- BURGERS -->
+    <div class="menu-section reveal" id="sec-burgers">
+      <div class="menu-cat-header">
+        <h3 class="menu-cat-title">BURGER</h3>
+        <div class="menu-cat-line"></div>
+        <span class="menu-cat-badge">Veg &amp; Non-Veg</span>
+      </div>
+
+      <div class="menu-subsection">
+        <div class="menu-subsection-title">VEG BURGERS</div>
+        <div class="menu-grid">
+          <div class="menu-card">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=480&q=75" alt="Veg Surprise" loading="lazy">
+              <div class="veg-tag"></div>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-name">Veg Surprise</div>
+              <div class="menu-card-desc">Aloo tikki patty served with onion rings, thousand sauce and mayo</div>
+              <div class="menu-card-footer">
+                <div class="menu-card-price">₹70</div>
+                <button class="order-btn">Order</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=480&q=75" alt="Veggie Crunch" loading="lazy">
+              <div class="veg-tag"></div>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-name">Veggie Crunch</div>
+              <div class="menu-card-desc">Mix veg crunchy patty served with lettuce mix, thousand sauce and mayo</div>
+              <div class="menu-card-footer">
+                <div class="menu-card-price">₹100</div>
+                <button class="order-btn">Order</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1550317138-10000687a72b?w=480&q=75" alt="Cheese Crunch" loading="lazy">
+              <div class="veg-tag"></div>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-name">Cheese Crunch</div>
+              <div class="menu-card-desc">Signature cheese loaded patty served with lettuce mix and signature sauces</div>
+              <div class="menu-card-footer">
+                <div class="menu-card-price">₹160</div>
+                <button class="order-btn">Order</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=480&q=75" alt="Spicy Paneer" loading="lazy">
+              <div class="veg-tag"></div>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-name">Spicy Paneer</div>
+              <div class="menu-card-desc">Spicy paneer patty served with lettuce mix, chipotle sauce and mayo</div>
+              <div class="menu-card-footer">
+                <div class="menu-card-price">₹160</div>
+                <button class="order-btn">Order</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-subsection">
+        <div class="menu-subsection-title">NON-VEG BURGERS</div>
+        <div class="menu-grid">
+          <div class="menu-card">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=480&q=75" alt="Classic Chicken" loading="lazy">
+              <div class="nonveg-tag"></div>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-name">Classic Chicken</div>
+              <div class="menu-card-desc">Crunchy chicken patty served with lettuce, thousand sauce and mayo</div>
+              <div class="menu-card-footer">
+                <div class="menu-card-price">₹150</div>
+                <button class="order-btn">Order</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=480&q=75" alt="TFMC Crispy Chicken" loading="lazy">
+              <div class="nonveg-tag"></div>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-name">TFMC Crispy Chicken</div>
+              <div class="menu-card-desc">Signature crispy chicken patty served with lettuce mix and signature sauces</div>
+              <div class="menu-card-footer">
+                <div class="menu-card-price">₹180</div>
+                <button class="order-btn">Order</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=480&q=75" alt="Chicken Tikka Burger" loading="lazy">
+              <div class="nonveg-tag"></div>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-name">Chicken Tikka</div>
+              <div class="menu-card-desc">Chicken tikka chunks served with lettuce mix and signature sauces</div>
+              <div class="menu-card-footer">
+                <div class="menu-card-price">₹200</div>
+                <button class="order-btn">Order</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="menu-card-img">
+              <img src="https://images.unsplash.com/photo-1586816001966-79b736744398?w=480&q=75" alt="Fiery Crunch" loading="lazy">
+              <div class="nonveg-tag"></div>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-name">Fiery Crunch</div>
+              <div class="menu-card-desc">Crunchy fiery chicken patty served with lettuce, chipotle sauce and mayo</div>
+              <div class="menu-card-footer">
+                <div class="menu-card-price">₹200</div>
+                <button class="order-btn">Order</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-subsection">
+        <div class="menu-subsection-title" style="color:var(--mustard)">GOURMET BURGERS</div>
+        <div class="menu-rows">
+          <div class="menu-row reveal">
+            <div style="width:12px;height:12px;border-radius:2px;border:1.5px solid #1eb450;flex-shrink:0;margin-right:12px;display:flex;align-items:center;justify-content:center;font-size:6px;color:#1eb450;">●</div>
+            <div class="menu-row-content">
+              <div class="menu-row-name">Veggie Double</div>
+              <div class="menu-row-desc">Double veggie patty burger served with lettuce mix, cheese and sauces</div>
+            </div>
+            <div class="menu-row-price">₹200</div>
+          </div>
+          <div class="menu-row reveal">
+            <div style="width:12px;height:12px;border-radius:2px;border:1.5px solid #1eb450;flex-shrink:0;margin-right:12px;display:flex;align-items:center;justify-content:center;font-size:6px;color:#1eb450;">●</div>
+            <div class="menu-row-content">
+              <div class="menu-row-name">Triple Cheese Burger</div>
+              <div class="menu-row-desc">Signature cheese loaded patty served with cheese slice and cheese sauce combo</div>
+            </div>
+            <div class="menu-row-price">₹200</div>
+          </div>
+          <div class="menu-row reveal">
+            <div style="width:12px;height:12px;border-radius:2px;border:1.5px solid var(--crimson);flex-shrink:0;margin-right:12px;display:flex;align-items:center;justify-content:center;font-size:6px;color:var(--crimson);">▲</div>
+            <div class="menu-row-content">
+              <div class="menu-row-name">Chicken Double</div>
+              <div class="menu-row-desc">Double chicken patty burger served with lettuce mix, cheese and sauces</div>
+            </div>
+            <div class="menu-row-price">₹250</div>
+          </div>
+          <div class="menu-row reveal">
+            <div style="width:12px;height:12px;border-radius:2px;border:1.5px solid var(--crimson);flex-shrink:0;margin-right:12px;display:flex;align-items:center;justify-content:center;font-size:6px;color:var(--crimson);">▲</div>
+            <div class="menu-row-content">
+              <div class="menu-row-name">Naked Crispy Chicken</div>
+              <div class="menu-row-desc">No Bun! Two crispy chicken patties stuffed with lettuce, cheese and sauces</div>
+            </div>
+            <div class="menu-row-price">₹300</div>
+          </div>
+          <div class="menu-row reveal">
+            <div style="width:12px;height:12px;border-radius:2px;border:1.5px solid var(--crimson);flex-shrink:0;margin-right:12px;display:flex;align-items:center;justify-content:center;font-size:6px;color:var(--crimson);">▲</div>
+            <div class="menu-row-content">
+              <div class="menu-row-name">Double Crisp Chicken</div>
+              <div class="menu-row-desc">Signature crispy chicken burger with double crispy patty and cheese</div>
+            </div>
+            <div class="menu-row-price">₹300</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRIED CHICKEN -->
+    <div class="menu-section reveal" id="sec-chicken">
+      <div class="menu-cat-header">
+        <h3 class="menu-cat-title">FRIED CHICKEN</h3>
+        <div class="menu-cat-line"></div>
+        <span class="menu-cat-badge">Crispy &amp; Juicy</span>
+      </div>
+      <div class="menu-rows">
+        <div class="menu-row reveal">
+          <div class="menu-row-content">
+            <div class="menu-row-name">Crispy Chicken Pops</div>
+            <div class="menu-row-desc">Bite-sized crispy chicken pops</div>
+          </div>
+          <div class="menu-row-sizes">
+            <span class="size-label">Small (15–17 pcs)</span>
+            <span class="size-price">₹180</span>
+          </div>
+          <div class="menu-row-sizes" style="margin-left:16px">
+            <span class="size-label">Large (30 pcs)</span>
+            <span class="size-price">₹300</span>
+          </div>
+        </div>
+        <div class="menu-row reveal">
+          <div class="menu-row-content">
+            <div class="menu-row-name">Crispy Chicken Fingers</div>
+            <div class="menu-row-desc">Crunchy battered chicken finger strips</div>
+          </div>
+          <div class="menu-row-sizes">
+            <span class="size-label">6 pcs</span>
+            <span class="size-price">₹280</span>
+          </div>
+          <div class="menu-row-sizes" style="margin-left:16px">
+            <span class="size-label">15 pcs</span>
+            <span class="size-price">₹600</span>
+          </div>
+        </div>
+        <div class="menu-row reveal">
+          <div class="menu-row-content">
+            <div class="menu-row-name">Crispy Spiced Wings</div>
+            <div class="menu-row-desc">Hot spiced crispy chicken wings</div>
+          </div>
+          <div class="menu-row-sizes">
+            <span class="size-label">6 pcs</span>
+            <span class="size-price">₹220</span>
+          </div>
+          <div class="menu-row-sizes" style="margin-left:16px">
+            <span class="size-label">15 pcs</span>
+            <span class="size-price">₹500</span>
+          </div>
+        </div>
+        <div class="menu-row reveal">
+          <div class="menu-row-content">
+            <div class="menu-row-name">Chicken Nuggets</div>
+            <div class="menu-row-desc">Classic crispy chicken nuggets</div>
+          </div>
+          <div class="menu-row-sizes">
+            <span class="size-label">6 pcs</span>
+            <span class="size-price">₹140</span>
+          </div>
+          <div class="menu-row-sizes" style="margin-left:16px">
+            <span class="size-label">15 pcs</span>
+            <span class="size-price">₹300</span>
+          </div>
+        </div>
+        <div class="menu-row reveal">
+          <div class="menu-row-content">
+            <div class="menu-row-name">Chicken Seekh</div>
+            <div class="menu-row-desc">Juicy spiced chicken seekh kebabs</div>
+          </div>
+          <div class="menu-row-price">₹200 <span style="font-size:13px;color:var(--ash);font-family:'Poppins',sans-serif;font-weight:400">/ 5 pcs</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRIES -->
+    <div class="menu-section reveal" id="sec-fries">
+      <div class="menu-cat-header">
+        <h3 class="menu-cat-title">FRIES</h3>
+        <div class="menu-cat-line"></div>
+        <span class="menu-cat-badge">Loaded Options</span>
+      </div>
+      <div class="menu-grid" style="margin-bottom:24px">
+        <div class="menu-card">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=480&q=75" alt="Salted Fries" loading="lazy">
+            <div class="veg-tag"></div>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Salted Fries</div>
+            <div class="menu-card-desc">Classic salted crispy fries</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₹100</div>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=480&q=75" alt="Peri Peri Fries" loading="lazy">
+            <div class="veg-tag"></div>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Peri Peri Fries</div>
+            <div class="menu-card-desc">Spiced peri peri seasoned fries</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₹120</div>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=480&q=75" alt="Cheesy Fries" loading="lazy">
+            <div class="veg-tag"></div>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Cheesy Fries</div>
+            <div class="menu-card-desc">Fries drizzled with creamy cheese sauce</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₹150</div>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=480&q=75" alt="Masala Cheese Fries" loading="lazy">
+            <div class="veg-tag"></div>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Masala Cheese Fries</div>
+            <div class="menu-card-desc">Masala spiced fries with cheese</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₹170</div>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1518013431117-eb1465fa5752?w=480&q=75" alt="Potato Krisps" loading="lazy">
+            <div class="veg-tag"></div>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Potato Krisps</div>
+            <div class="menu-card-desc">Crispy waffle-cut potato krisps — Salted or Peri Peri</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₹150</div>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img">
+            <img src="https://images.unsplash.com/photo-1639024471283-03518883512d?w=480&q=75" alt="Cheese Chicken Fries Darbari" loading="lazy">
+            <div class="nonveg-tag"></div>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Cheese Chicken Fries (Darbari)</div>
+            <div class="menu-card-desc">Loaded fries with crispy chicken and cheese sauce — the ultimate indulgence</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₹300 <span class="suffix">sm / ₹500 lg</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WRAPS -->
+    <div class="menu-section reveal" id="sec-wraps">
+      <div class="menu-cat-header">
+        <h3 class="menu-cat-title">WRAPS</h3>
+        <div class="menu-cat-line"></div>
+        <span class="menu-cat-badge">Rolled &amp; Loaded</span>
+      </div>
+      <div class="menu-subsection">
+        <div class="menu-subsection-title">VEG WRAPS</div>
+        <div class="menu-rows">
+          <div class="menu-row reveal">
+            <div style="width:12px;height:12px;border-radius:2px;border:1.5px solid #1eb450;flex-shrink:0;margin-right:12px;display:flex;align-items:center;justify-content:center;font-size:6px;color:#1eb450;">●</div>
+            <div class="menu-row-content">
+              <div class="menu-row-name">Cheese N Fries</div>
+              <div class="menu-row-desc">French fries, veggies, cheese and sauces wrapped in a tortilla</div>
+            </div>
+            <div class="menu-row-price">₹100</div>
+          </div>
+          <div class="menu-row reveal">
+            <div style="width:12px;height:12px;border-radius:2px;border:1.5px solid #1eb450;flex-shrink:0;margin-right:12px;display:flex;align-items:center;justify-content:center;font-size:6px;color:#1eb450;">●</div>
+            <div class="menu-row-content">
+              <div class="menu-row-name">Veggie Twist</div>
+              <div class="menu-row-desc">Mix veg patty, veggies and sauces wrapped in a tortilla</div>
+            </div>
+            <div class="menu-row-price">₹150</div>
+          </div>
+          <div class="menu-row reveal">
+            <div style="width:12px;height:12px;border-radius:2px;border:1.5px solid #1eb450;flex-shrink:0;margin-right:12px;display:flex;align-items:center;justify-content:center;font-size:6px;color:#1eb450;">●</div>
+            <div class="menu-row-content">
+              <div class="menu-row-name">Paneer Delight</div>
+              <div class="menu-row-desc">Paneer patty, veggies and sauces wrapped in a tortilla</div>
+            </div>
+            <div class="menu-row-price">₹160</div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-subsection">
+        <div class="menu-subsection-title">NON-VEG WRAPS</div>
+        <div class="menu-rows">
+          <div class="menu-row reveal">
+            <div style="width:12px;height:12px;border-radius:2px;border:1.5px solid var(--crimson);flex-shrink:0;margin-right:12px;display:flex;align-items:center;justify-content:center;font-size:6px;color:var(--crimson);">▲</div>
+            <div class="menu-row-content">
+              <div class="menu-row-name">Chicken Crunch</div>
+              <div class="menu-row-desc">Crispy chicken fingers, veggies and sauces wrapped in a tortilla</div>
+            </div>
+            <div class="menu-row-price">₹160</div>
+          </div>
+          <div class="menu-row reveal">
+            <div style="width:12px;height:12px;border-radius:2px;border:1.5px solid var(--crimson);flex-shrink:0;margin-right:12px;display:flex;align-items:center;justify-content:center;font-size:6px;color:var(--crimson);">▲</div>
+            <div class="menu-row-content">
+              <div class="menu-row-name">Chicken Seekh</div>
+              <div class="menu-row-desc">Chicken seekh, veggies and sauces wrapped in a tortilla</div>
+            </div>
+            <div class="menu-row-price">₹170</div>
+          </div>
+          <div class="menu-row reveal">
+            <div style="width:12px;height:12px;border-radius:2px;border:1.5px solid var(--crimson);flex-shrink:0;margin-right:12px;display:flex;align-items:center;justify-content:center;font-size:6px;color:var(--crimson);">▲</div>
+            <div class="menu-row-content">
+              <div class="menu-row-name">Chicken Tikka</div>
+              <div class="menu-row-desc">Chicken tikka chunk, veggies and sauces wrapped in a tortilla</div>
+            </div>
+            <div class="menu-row-price">₹180</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SANDWICHES -->
+    <div class="menu-section reveal" id="sec-sandwiches">
+      <div class="menu-cat-header">
+        <h3 class="menu-cat-title">SANDWICHES</h3>
+        <div class="menu-cat-line"></div>
+        <span class="menu-cat-badge">Grilled &amp; Stacked</span>
+      </div>
+      <div class="menu-rows">
+        <div class="menu-row reveal">
+          <div style="width:12px;height:12px;border-radius:2px;border:1.5px solid #1eb450;flex-shrink:0;margin-right:12px;display:flex;align-items:center;justify-content:center;font-size:6px;color:#1eb450;">●</div>
+          <div class="menu-row-content">
+            <div class="menu-row-name">Veggie Delight</div>
+            <div class="menu-row-desc">Veg grilled sandwich</div>
+          </div>
+          <div class="menu-row-price">₹120</div>
+        </div>
+        <div class="menu-row reveal">
+          <div style="width:12px;height:12px;border-radius:2px;border:1.5px solid #1eb450;flex-shrink:0;margin-right:12px;display:flex;align-items:center;justify-content:center;font-size:6px;color:#1eb450;">●</div>
+          <div class="menu-row-content">
+            <div class="menu-row-name">Chili Cheese</div>
+            <div class="menu-row-desc">Cheese and chili grilled sandwich</div>
+          </div>
+          <div class="menu-row-price">₹150</div>
+        </div>
+        <div class="menu-row reveal">
+          <div style="width:12px;height:12px;border-radius:2px;border:1.5px solid #1eb450;flex-shrink:0;margin-right:12px;display:flex;align-items:center;justify-content:center;font-size:6px;color:#1eb450;">●</div>
+          <div class="menu-row-content">
+            <div class="menu-row-name">Cheese Corn</div>
+            <div class="menu-row-desc">Cheese and corn grilled sandwich</div>
+          </div>
+          <div class="menu-row-price">₹160</div>
+        </div>
+        <div class="menu-row reveal">
+          <div style="width:12px;height:12px;border-radius:2px;border:1.5px solid var(--crimson);flex-shrink:0;margin-right:12px;display:flex;align-items:center;justify-content:center;font-size:6px;color:var(--crimson);">▲</div>
+          <div class="menu-row-content">
+            <div class="menu-row-name">Cheese Chicken</div>
+            <div class="menu-row-desc">Chicken tikka and cheese grilled sandwich</div>
+          </div>
+          <div class="menu-row-price">₹180</div>
+        </div>
+        <div class="menu-row reveal">
+          <div style="width:12px;height:12px;border-radius:2px;border:1.5px solid var(--crimson);flex-shrink:0;margin-right:12px;display:flex;align-items:center;justify-content:center;font-size:6px;color:var(--crimson);">▲</div>
+          <div class="menu-row-content">
+            <div class="menu-row-name">Peri Peri Chicken</div>
+            <div class="menu-row-desc">Spicy chicken grilled sandwich</div>
+          </div>
+          <div class="menu-row-price">₹200</div>
+        </div>
+        <div class="menu-row reveal">
+          <div style="width:12px;height:12px;border-radius:2px;border:1.5px solid var(--crimson);flex-shrink:0;margin-right:12px;display:flex;align-items:center;justify-content:center;font-size:6px;color:var(--crimson);">▲</div>
+          <div class="menu-row-content">
+            <div class="menu-row-name">Double Chicken</div>
+            <div class="menu-row-desc">Chicken tikka and chicken seekh mix grilled sandwich</div>
+          </div>
+          <div class="menu-row-price">₹220</div>
+        </div>
+      </div>
+      <div class="addon-grid" style="margin-top:16px">
+        <div class="addon-card">
+          <div>
+            <div class="addon-card-name">Add-on: Cheese Slice / Sauce Dip / Peri Peri</div>
+            <div class="addon-card-desc">Available with any sandwich</div>
+          </div>
+          <div class="addon-card-price">+₹20</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOMOS & DESSERT -->
+    <div class="menu-section reveal" id="sec-momos">
+      <div class="menu-cat-header">
+        <h3 class="menu-cat-title">MOMOS</h3>
+        <div class="menu-cat-line"></div>
+        <span class="menu-cat-badge">5 pcs</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;">
+          <thead>
+            <tr>
+              <th style="text-align:left;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:0.08em;color:var(--ash);padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.1);">Variety</th>
+              <th style="text-align:center;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:0.08em;color:var(--tangerine);padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.1);">Steam</th>
+              <th style="text-align:center;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:0.08em;color:var(--mustard);padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.1);">Fried</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:var(--charcoal-light)">
+              <td style="padding:14px 16px;font-size:14px;color:var(--white);border-bottom:1px solid rgba(255,255,255,0.05);">
+                <span style="display:inline-block;width:10px;height:10px;border-radius:2px;border:1.5px solid #1eb450;margin-right:8px;vertical-align:middle;"></span>Original Veg
+              </td>
+              <td style="text-align:center;padding:14px 16px;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--tangerine);border-bottom:1px solid rgba(255,255,255,0.05);">₹120</td>
+              <td style="text-align:center;padding:14px 16px;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--mustard);border-bottom:1px solid rgba(255,255,255,0.05);">₹130</td>
+            </tr>
+            <tr>
+              <td style="padding:14px 16px;font-size:14px;color:var(--white);border-bottom:1px solid rgba(255,255,255,0.05);">
+                <span style="display:inline-block;width:10px;height:10px;border-radius:2px;border:1.5px solid #1eb450;margin-right:8px;vertical-align:middle;"></span>Cheese Veg
+              </td>
+              <td style="text-align:center;padding:14px 16px;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--tangerine);border-bottom:1px solid rgba(255,255,255,0.05);">₹120</td>
+              <td style="text-align:center;padding:14px 16px;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--mustard);border-bottom:1px solid rgba(255,255,255,0.05);">₹130</td>
+            </tr>
+            <tr style="background:var(--charcoal-light)">
+              <td style="padding:14px 16px;font-size:14px;color:var(--white);border-bottom:1px solid rgba(255,255,255,0.05);">
+                <span style="display:inline-block;width:10px;height:10px;border-radius:2px;border:1.5px solid var(--crimson);margin-right:8px;vertical-align:middle;"></span>Minced Chicken
+              </td>
+              <td style="text-align:center;padding:14px 16px;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--tangerine);border-bottom:1px solid rgba(255,255,255,0.05);">₹120</td>
+              <td style="text-align:center;padding:14px 16px;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--mustard);border-bottom:1px solid rgba(255,255,255,0.05);">₹130</td>
+            </tr>
+            <tr>
+              <td style="padding:14px 16px;font-size:14px;color:var(--white);border-bottom:1px solid rgba(255,255,255,0.05);">
+                <span style="display:inline-block;width:10px;height:10px;border-radius:2px;border:1.5px solid var(--crimson);margin-right:8px;vertical-align:middle;"></span>Cheese Chicken
+              </td>
+              <td style="text-align:center;padding:14px 16px;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--tangerine);border-bottom:1px solid rgba(255,255,255,0.05);">₹120</td>
+              <td style="text-align:center;padding:14px 16px;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--mustard);border-bottom:1px solid rgba(255,255,255,0.05);">₹130</td>
+            </tr>
+            <tr style="background:var(--charcoal-light)">
+              <td style="padding:14px 16px;font-size:14px;color:var(--white);border-bottom:1px solid rgba(255,255,255,0.05);">
+                <span style="display:inline-block;width:10px;height:10px;border-radius:2px;border:1.5px solid var(--crimson);margin-right:8px;vertical-align:middle;"></span>Chili Chicken
+              </td>
+              <td style="text-align:center;padding:14px 16px;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--tangerine);border-bottom:1px solid rgba(255,255,255,0.05);">₹120</td>
+              <td style="text-align:center;padding:14px 16px;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--mustard);border-bottom:1px solid rgba(255,255,255,0.05);">₹130</td>
+            </tr>
+            <tr>
+              <td style="padding:14px 16px;font-size:14px;color:var(--white);">
+                <span style="display:inline-block;width:10px;height:10px;border-radius:2px;border:1.5px solid var(--crimson);margin-right:8px;vertical-align:middle;"></span>Chicken Tikka
+              </td>
+              <td style="text-align:center;padding:14px 16px;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--tangerine);">₹120</td>
+              <td style="text-align:center;padding:14px 16px;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--mustard);">₹130</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="addon-grid" style="margin-top:16px">
+        <div class="addon-card">
+          <div><div class="addon-card-name">Add-on: Sauce Sip</div><div class="addon-card-desc">With any momo order</div></div>
+          <div class="addon-card-price">+₹20</div>
+        </div>
+      </div>
+      <!-- Choco Lava -->
+      <div style="margin-top:40px">
+        <div class="menu-cat-header">
+          <h3 class="menu-cat-title">DESSERT</h3>
+          <div class="menu-cat-line"></div>
+          <span class="menu-cat-badge">Sweet Finish</span>
+        </div>
+        <div class="menu-rows">
+          <div class="menu-row reveal">
+            <div class="menu-row-content">
+              <div class="menu-row-name">Choco Lava</div>
+              <div class="menu-row-desc">Rich warm chocolate lava cake</div>
+            </div>
+            <div class="menu-row-sizes">
+              <span class="size-label">Single</span>
+              <span class="size-price">₹99</span>
+            </div>
+            <div class="menu-row-sizes" style="margin-left:16px">
+              <span class="size-label">For 2</span>
+              <span class="size-price">₹149</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="menu-section reveal" id="sec-drinks">
+      <div class="menu-cat-header">
+        <h3 class="menu-cat-title">DRINK IT!</h3>
+        <div class="menu-cat-line"></div>
+        <span class="menu-cat-badge">Thirst Quenchers</span>
+      </div>
+
+      <div class="menu-subsection">
+        <div class="menu-subsection-title">ICED TEA</div>
+        <div class="drinks-grid">
+          <div class="drink-card reveal">
+            <div class="drink-cat">Iced Tea</div>
+            <div class="drink-name">Lemon Iced Tea</div>
+            <div class="drink-price">₹60</div>
+          </div>
+          <div class="drink-card reveal">
+            <div class="drink-cat">Iced Tea</div>
+            <div class="drink-name">Peach Iced Tea</div>
+            <div class="drink-price">₹80</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-subsection">
+        <div class="menu-subsection-title">MOJITO</div>
+        <div class="drinks-grid">
+          <div class="drink-card reveal"><div class="drink-cat">Mojito</div><div class="drink-name">Classic</div><div class="drink-price">₹99</div></div>
+          <div class="drink-card reveal"><div class="drink-cat">Mojito</div><div class="drink-name">Cranberry</div><div class="drink-price">₹99</div></div>
+          <div class="drink-card reveal"><div class="drink-cat">Mojito</div><div class="drink-name">Green Apple</div><div class="drink-price">₹99</div></div>
+          <div class="drink-card reveal"><div class="drink-cat">Mojito</div><div class="drink-name">Blue Wave</div><div class="drink-price">₹99</div></div>
+          <div class="drink-card reveal"><div class="drink-cat">Mojito</div><div class="drink-name">Black Magic</div><div class="drink-price">₹99</div></div>
+        </div>
+      </div>
+
+      <div class="menu-subsection">
+        <div class="menu-subsection-title">MILKSHAKE</div>
+        <div class="drinks-grid">
+          <div class="drink-card reveal"><div class="drink-cat">Milkshake</div><div class="drink-name">Cold Coffee</div><div class="drink-price">₹99</div></div>
+          <div class="drink-card reveal"><div class="drink-cat">Milkshake</div><div class="drink-name">Chocolate</div><div class="drink-price">₹99</div></div>
+          <div class="drink-card reveal"><div class="drink-cat">Milkshake</div><div class="drink-name">Oreo Crumble</div><div class="drink-price">₹99</div></div>
+          <div class="drink-card reveal"><div class="drink-cat">Milkshake</div><div class="drink-name">Strawberry</div><div class="drink-price">₹99</div></div>
+          <div class="drink-card reveal"><div class="drink-cat">Milkshake</div><div class="drink-name">Mixed Berries</div><div class="drink-price">₹99</div></div>
+        </div>
+      </div>
+
+      <div class="menu-subsection">
+        <div class="menu-subsection-title">POPPING BUBBLES</div>
+        <div class="drinks-grid">
+          <div class="drink-card reveal"><div class="drink-cat">Popping Bubbles</div><div class="drink-name">Mango Lemon Soda</div><div class="drink-price">₹99</div></div>
+          <div class="drink-card reveal"><div class="drink-cat">Popping Bubbles</div><div class="drink-name">Strawberry Lemon Soda</div><div class="drink-price">₹99</div></div>
+          <div class="drink-card reveal"><div class="drink-cat">Popping Bubbles</div><div class="drink-name">Blueberry Lemon Soda</div><div class="drink-price">₹99</div></div>
+          <div class="drink-card reveal"><div class="drink-cat">Popping Bubbles</div><div class="drink-name">Coffee Caramelo Milk Pop</div><div class="drink-price">₹150</div></div>
+          <div class="drink-card reveal"><div class="drink-cat">Popping Bubbles</div><div class="drink-name">Mocha Coffee Milk Pop</div><div class="drink-price">₹150</div></div>
+          <div class="drink-card reveal"><div class="drink-cat">Popping Bubbles</div><div class="drink-name">Mango Milk Pop</div><div class="drink-price">₹150</div></div>
+          <div class="drink-card reveal"><div class="drink-cat">Popping Bubbles</div><div class="drink-name">Strawberry Milk Pop</div><div class="drink-price">₹150</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+</section>
+
+<!-- FOOD BANNER IMAGE -->
+<div id="gallery" style="position:relative;width:100%;height:520px;overflow:hidden;">
+  <img
+    src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1800&q=85"
+    alt="The Food Maniacs Co. — We Are Crazy For Our Food"
+    loading="lazy"
+    style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 8s ease;"
+    onmouseover="this.style.transform='scale(1.04)'"
+    onmouseout="this.style.transform='scale(1)'"
+  >
+  <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(20,20,22,0.72) 0%,rgba(20,20,22,0.18) 50%,rgba(20,20,22,0.64) 100%);display:flex;align-items:center;padding:0 80px;">
+    <div style="max-width:480px;">
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--mustard);margin-bottom:14px;">Made to Be Photographed</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,6vw,72px);color:var(--white);line-height:1;margin-bottom:16px;">WE ARE CRAZY<br><span style="color:var(--mustard);">FOR OUR FOOD</span></div>
+      <div style="width:56px;height:3px;background:linear-gradient(90deg,var(--mustard),var(--tangerine));border-radius:2px;margin-bottom:20px;"></div>
+      <p style="font-size:15px;color:rgba(255,255,255,0.78);line-height:1.7;font-family:'Poppins',sans-serif;">Every dish crafted fresh to order. From crispy burgers to loaded Darbari fries — food worth going crazy for.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal-left">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800&q=80" alt="Restaurant interior" loading="lazy">
+          <div class="about-img-accent"></div>
+          <div class="about-img-badge">
+            <div class="about-img-badge-title">WE ARE CRAZY FOR OUR FOOD. ARE YOU?</div>
+            <p>3 outlets across Ahmedabad. Open till 2 AM.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">About The<br>Company</h2>
+        <div class="divider"></div>
+        <p style="font-size:15px;color:var(--ash);line-height:1.8;margin-bottom:20px;">
+          The Food Maniacs Co. stands apart for its crazily crafted recipes. Known for our signature twin sauce combos, we use only the freshest ingredients — all orders prepared hot and fresh to order.
+        </p>
+        <p style="font-size:15px;color:var(--ash);line-height:1.8;">
+          The story began during the COVID pandemic when two friends decided to put their work experience to a real-world test. With limited funds and a street cart selling momos, they hustled hard. From the streets to 3 company outlets in Ahmedabad — our customers' trust has brought us this far. And now we're ready for the next level.
+        </p>
+        <div class="about-stats">
+          <div class="stat-box">
+            <div class="stat-num">2020</div>
+            <div class="stat-label">Year Founded</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Outlets in Ahmedabad</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">2AM</div>
+            <div class="stat-label">We Stay Open Late</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">Craziness Guaranteed</div>
+          </div>
+        </div>
+        <div class="founders-row">
+          <div class="founder-icon">A</div>
+          <div style="flex:1">
+            <div class="founder-name">Arthur</div>
+            <div class="founder-label">Co-Founder</div>
+          </div>
+          <div class="founder-icon">F</div>
+          <div style="flex:1">
+            <div class="founder-name">Faijan</div>
+            <div class="founder-label">Co-Founder</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRANCHISE -->
+<section id="franchise">
+  <div class="container">
+    <div class="franchise-inner">
+      <div class="reveal-left">
+        <span class="section-label">Franchise Opportunity</span>
+        <h2 class="section-title">Become a<br>Food Maniac!</h2>
+        <div class="divider"></div>
+        <p style="font-size:15px;color:var(--ash);line-height:1.8;">Bring a high-potential, youth-focused fast food brand to your city. We offer a structured, scalable franchise model with end-to-end launch to operational support, including training and ongoing marketing.</p>
+        <ul class="franchise-points">
+          <li>Strong product appeal across all age groups</li>
+          <li>Operational support from day one</li>
+          <li>Centralised supply chain management</li>
+          <li>Attractive investment-to-ROI ratios</li>
+          <li>3 franchise models to choose from</li>
+        </ul>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px">
+          <a href="tel:+917990274202" class="btn-primary">Call: 7990274202</a>
+          <a href="mailto:connect@thefoodmaniacsco.com" class="btn-outline">Email Us</a>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="franchise-models">
+          <div class="model-card">
+            <div class="model-num">01</div>
+            <div class="model-name">Express</div>
+            <div class="model-desc">Compact kiosk model, ideal for malls and food courts</div>
+          </div>
+          <div class="model-card">
+            <div class="model-num">02</div>
+            <div class="model-name">Outlet</div>
+            <div class="model-desc">Full dine-in setup with seating and complete menu</div>
+          </div>
+          <div class="model-card">
+            <div class="model-num">03</div>
+            <div class="model-name">Premium</div>
+            <div class="model-desc">Flagship high-capacity outlet with expanded offerings</div>
+          </div>
+        </div>
+        <div style="background:var(--charcoal-light);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:24px;margin-top:24px">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--mustard);letter-spacing:0.06em;margin-bottom:10px">Contact for Franchise</div>
+          <div style="font-size:14px;color:var(--ash);line-height:1.8;">
+            📞 7990274202 / 9727265387<br>
+            ✉️ connect@thefoodmaniacsco.com<br>
+            🌐 www.thefoodmaniacsco.com<br>
+            📲 @thefoodmaniacsco
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;margin:0 auto 56px">
+      <span class="section-label">Find Us</span>
+      <h2 class="section-title" style="text-align:center">Visit Us<br>Anytime</h2>
+      <div class="divider" style="margin:20px auto"></div>
+    </div>
+    <div class="locations-grid reveal">
+      <div class="location-card">
+        <div class="location-name">Makarba</div>
+        <div class="location-detail">
+          <strong>📞 7567759924</strong>
+          <span>Open: 12PM – 2AM</span>
+        </div>
+      </div>
+      <div class="location-card">
+        <div class="location-name">Khanpur</div>
+        <div class="location-detail">
+          <strong>📞 8200373025</strong>
+          <span>Open: 12PM – 12AM</span>
+        </div>
+      </div>
+      <div class="location-card">
+        <div class="location-name">Paldi</div>
+        <div class="location-detail">
+          <strong>📞 9824589924</strong>
+          <span>Open: 12PM – 2AM</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info-card">
+        <div class="contact-row">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-key">Email</div>
+            <div class="contact-val"><a href="mailto:connect@thefoodmaniacsco.com">connect@thefoodmaniacsco.com</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <div class="contact-key">Website</div>
+            <div class="contact-val"><a href="https://www.thefoodmaniacsco.com" target="_blank">www.thefoodmaniacsco.com</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-key">Social Media</div>
+            <div class="contact-val"><a href="https://instagram.com/thefoodmaniacsco" target="_blank">@thefoodmaniacsco</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">🏙️</div>
+          <div>
+            <div class="contact-key">City</div>
+            <div class="contact-val">Ahmedabad, Gujarat</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--charcoal-light);border:1px solid rgba(255,255,255,0.07);border-radius:14px;overflow:hidden;height:100%;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:64px;color:rgba(241,181,28,0.12);line-height:1;text-align:center;">THE FOOD<br>MANIACS<br>CO.</div>
+          <p style="font-size:13px;color:var(--ash);text-align:center;margin-top:20px;line-height:1.7;">WE ARE CRAZY FOR OUR FOOD. ARE YOU?<br><span style="color:var(--mustard);">Makarba · Khanpur · Paldi</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-name">THE FOOD MANIACS CO.</div>
+        <p class="footer-tagline">We are crazy for our food. Are you? From a street cart during COVID to 3 outlets in Ahmedabad — built on hustle and great food.</p>
+        <div class="social-links" style="margin-top:20px">
+          <a href="https://instagram.com/thefoodmaniacsco" target="_blank" class="social-link" title="Instagram">📸</a>
+          <a href="https://facebook.com/thefoodmaniacsco" target="_blank" class="social-link" title="Facebook">👍</a>
+          <a href="tel:+917567759924" class="social-link" title="Call">📞</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#combos">Combos</a></li>
+          <li><a href="#sec-burgers">Burgers</a></li>
+          <li><a href="#sec-chicken">Fried Chicken</a></li>
+          <li><a href="#sec-fries">Fries</a></li>
+          <li><a href="#sec-wraps">Wraps</a></li>
+          <li><a href="#sec-momos">Momos</a></li>
+          <li><a href="#sec-drinks">Drinks</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:+917567759924">📍 Makarba: 7567759924</a></li>
+          <li><a href="tel:+918200373025">📍 Khanpur: 8200373025</a></li>
+          <li><a href="tel:+919824589924">📍 Paldi: 9824589924</a></li>
+          <li><a href="mailto:connect@thefoodmaniacsco.com">connect@thefoodmaniacsco.com</a></li>
+          <li><a href="https://www.thefoodmaniacsco.com" target="_blank">thefoodmaniacsco.com</a></li>
+          <li><a href="tel:+917990274202">Franchise: 7990274202</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 The Food Maniacs Co. · All Rights Reserved</span>
+      <span>*Images for representation only. Prices inclusive of GST. Actual product may vary.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE ORDER -->
+<div class="sticky-order">
+  <a href="tel:+917567759924">📞 Call to Order Now</a>
+</div>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    const h = document.getElementById('hamburger');
+    const m = document.getElementById('mobileMenu');
+    h.classList.toggle('open');
+    m.classList.toggle('open');
+    document.body.style.overflow = m.classList.contains('open') ? 'hidden' : '';
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Order buttons — WhatsApp fallback
+  document.querySelectorAll('.order-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.menu-card');
+      const name = card?.querySelector('.menu-card-name')?.textContent || 'this item';
+      const msg = encodeURIComponent(`Hi! I'd like to order ${name} from The Food Maniacs Co.`);
+      window.open(`https://wa.me/917567759924?text=${msg}`, '_blank');
+    });
+  });
+</script>
+</body>
+</html>
